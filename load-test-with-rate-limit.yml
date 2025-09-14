@@ -1,0 +1,27 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30         # 30 ثانیه
+      arrivalRate: 2       # 2 درخواست در ثانیه (کمتر)
+    - duration: 30
+      arrivalRate: 5       # 5 درخواست در ثانیه
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Todo API Load Test with Rate Limiting"
+    flow:
+      - get:
+          url: "/api/test"
+      - get:
+          url: "/api/todos"
+      - post:
+          url: "/api/todos"
+          json:
+            title: "Test Todo {{ $randomString() }}"
+            done: false
+      - get:
+          url: "/api/todos/status?done=false"
+      - get:
+          url: "/api/todos/count"

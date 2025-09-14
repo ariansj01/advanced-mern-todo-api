@@ -1,0 +1,27 @@
+config:
+  target: "http://localhost:3000"   # آدرس سرور محلی
+  phases:
+    - duration: 30         # مدت تست (ثانیه)
+      arrivalRate: 5       # تعداد کاربر جدید در هر ثانیه
+    - duration: 30
+      arrivalRate: 10      # افزایش بار
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Todo API Load Test"
+    flow:
+      - get:
+          url: "/api/test"   # تست endpoint
+      - get:
+          url: "/api/todos"  # دریافت todos
+      - post:
+          url: "/api/todos"
+          json:
+            title: "Test Todo {{ $randomString() }}"
+            done: false
+      - get:
+          url: "/api/todos/status?done=false"  # فیلتر todos
+      - get:
+          url: "/api/todos/count"  # تعداد todos

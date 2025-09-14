@@ -1,0 +1,37 @@
+{
+  "name": "adv-mern",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "artillery run load-test-no-limit.yml",
+    "test:load": "artillery run load-test-with-rate-limit.yml",
+    "test:health": "curl http://localhost:3000/health",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "express-async-errors": "^3.1.1",
+    "express-rate-limit": "^8.1.0",
+    "express-slow-down": "^3.0.0",
+    "helmet": "^8.1.0",
+    "http-proxy-middleware": "^3.0.5",
+    "joi": "^18.0.1",
+    "mongoose": "^8.18.1",
+    "morgan": "^1.10.1",
+    "nodemon": "^3.1.10",
+    "redis": "^5.8.2",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "cypress": "^15.2.0"
+  }
+}
